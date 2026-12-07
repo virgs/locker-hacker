@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -46,7 +47,7 @@
   },
   "pnpm": {
     "overrides": {
-      "flatted": "3.4.0"
+      "flatted": "3.4.4"
     }
   },
   "jest": {
