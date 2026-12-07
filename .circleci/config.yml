@@ -24,7 +24,9 @@ jobs:
             - pnpm-deps-
       - run:
           name: Install pnpm
-          command: npm install --global pnpm@10.34.9
+          command: |
+            npm install --global --prefix "$HOME/.local" pnpm@10.34.9
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
       - run:
           name: Install dependencies
           command: pnpm install --frozen-lockfile
@@ -43,7 +45,9 @@ jobs:
       - attach_and_install
       - run:
           name: Enable pnpm
-          command: npm install --global pnpm@10.34.9
+          command: |
+            npm install --global --prefix "$HOME/.local" pnpm@10.34.9
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
       - run:
           name: Lint
           command: pnpm run lint
@@ -54,7 +58,9 @@ jobs:
       - attach_and_install
       - run:
           name: Enable pnpm
-          command: npm install --global pnpm@10.34.9
+          command: |
+            npm install --global --prefix "$HOME/.local" pnpm@10.34.9
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
       - run:
           name: Run tests
           command: pnpm run test
@@ -65,7 +71,9 @@ jobs:
       - attach_and_install
       - run:
           name: Enable pnpm
-          command: npm install --global pnpm@10.34.9
+          command: |
+            npm install --global --prefix "$HOME/.local" pnpm@10.34.9
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
       - run:
           name: Run tests with coverage
           command: pnpm run test:coverage
@@ -79,7 +87,9 @@ jobs:
       - attach_and_install
       - run:
           name: Enable pnpm
-          command: npm install --global pnpm@10.34.9
+          command: |
+            npm install --global --prefix "$HOME/.local" pnpm@10.34.9
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
       - run:
           name: Build
           command: APP_BUILD_NUMBER=$CIRCLE_BUILD_NUM pnpm run build
@@ -95,7 +105,9 @@ jobs:
       - attach_and_install
       - run:
           name: Enable pnpm
-          command: npm install --global pnpm@10.34.9
+          command: |
+            npm install --global --prefix "$HOME/.local" pnpm@10.34.9
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
       - run:
           name: Install Playwright browsers
           command: pnpm exec playwright install chromium --with-deps
@@ -112,7 +124,9 @@ jobs:
       - attach_and_install
       - run:
           name: Enable pnpm
-          command: npm install --global pnpm@10.34.9
+          command: |
+            npm install --global --prefix "$HOME/.local" pnpm@10.34.9
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
       - run:
           name: Prepare non-interactive GitHub access
           command: |
